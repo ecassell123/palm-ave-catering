@@ -173,7 +173,112 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
   /* -----------------------------------------------------------
-     6. IMAGE LOAD FALLBACK — swap hero to solid bg if img fails
+     6. CHARCUTERIE BOARD MODAL — populate on open
+  ----------------------------------------------------------- */
+  const boardData = {
+    small: {
+      name:    'Small Charcuterie Board',
+      price:   '$70',
+      serves:  'Serves 2–4 guests',
+      size:    '11.8″ × 7.87″',
+      imgClass: 'board-modal-img--small',
+      includes: [
+        '2 meats',
+        '2 cheeses',
+        'Fruit and/or vegetables',
+        'Crackers',
+        'Palm Ave New York Bread Chips',
+        '1 jam or spread',
+        '1 chocolate or sweet',
+        'Pickles or olives',
+        'Nuts'
+      ]
+    },
+    medium: {
+      name:    'Medium Charcuterie Board',
+      price:   '$100',
+      serves:  'Serves 5–8 guests',
+      size:    '13.38″ × 9.84″',
+      imgClass: 'board-modal-img--medium',
+      includes: [
+        '2 meats',
+        '3 cheeses',
+        'Fruits and vegetables',
+        'Crackers',
+        'Palm Ave New York Bread Chips',
+        '1 jam or spread',
+        '1 chocolate or sweet',
+        'Pickles or olives',
+        'Nuts',
+        'Honey'
+      ]
+    },
+    large: {
+      name:    'Large Charcuterie Board',
+      price:   '$125',
+      serves:  'Serves 9–12 guests',
+      size:    '17.7″ × 12.2″',
+      imgClass: 'board-modal-img--large',
+      includes: [
+        '3 meats',
+        '4 cheeses',
+        'A variety of fruits',
+        'A variety of vegetables',
+        'Crackers',
+        'Palm Ave New York Bread Chips',
+        '2 jams or spreads',
+        '1–2 chocolates or sweets',
+        '1 pickle selection',
+        '1 olive selection',
+        'Nuts',
+        'Honey'
+      ]
+    }
+  };
+
+  const boardModal = document.getElementById('boardModal');
+  if (boardModal) {
+    boardModal.addEventListener('show.bs.modal', function (e) {
+      var trigger = e.relatedTarget;
+      var boardId = trigger ? trigger.dataset.board : null;
+      var board   = boardId ? boardData[boardId] : null;
+      if (!board) return;
+
+      document.getElementById('boardModalLabel').textContent  = board.name;
+      document.getElementById('boardModalPrice').textContent  = board.price;
+      document.getElementById('boardModalServes').textContent = board.serves;
+      document.getElementById('boardModalSize').textContent   = board.size;
+
+      var imgEl = document.getElementById('boardModalImg');
+      imgEl.className = 'board-modal-img ' + board.imgClass;
+
+      var list = document.getElementById('boardModalIncludesList');
+      list.innerHTML = board.includes
+        .map(function (item) { return '<li>' + item + '</li>'; })
+        .join('');
+    });
+
+    /* Make entire board card clickable — delegate to the trigger button */
+    document.querySelectorAll('.board-card').forEach(function (card) {
+      card.addEventListener('click', function (e) {
+        if (!e.target.closest('.btn-board-select')) {
+          var btn = card.querySelector('.btn-board-select');
+          if (btn) btn.click();
+        }
+      });
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          var btn = card.querySelector('.btn-board-select');
+          if (btn) btn.click();
+        }
+      });
+    });
+  }
+
+
+  /* -----------------------------------------------------------
+     7. IMAGE LOAD FALLBACK — swap hero to solid bg if img fails
   ----------------------------------------------------------- */
   const heroSection = document.querySelector('.hero-section');
   if (heroSection) {

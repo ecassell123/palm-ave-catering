@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Review your charcuterie board order and complete your pickup details — Palm Ave Catering." />
+  <title>Checkout — Palm Ave Catering</title>
+
+  <link rel="icon" type="image/png" href="assets/logos/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/logos/favicon.png" />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/charcuterie.css" />
+  <link rel="stylesheet" href="css/checkout.css" />
+</head>
+
+<body class="shop-body">
+
+  <!-- NAV -->
+  <header>
+    <nav class="navbar fixed-top shop-nav" id="shopNav" aria-label="Checkout navigation">
+      <div class="container">
+        <a class="navbar-brand" href="index.html" aria-label="Palm Ave Catering — back to main site">
+          <img src="assets/logos/logo-horizontal.png" alt="Palm Ave Catering" class="nav-logo" />
+        </a>
+        <div class="shop-nav-right">
+          <a href="charcuterie.html" class="shop-nav-back">
+            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Continue Shopping
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- CHECKOUT -->
+    <section class="checkout-page" id="checkoutSection" aria-label="Checkout">
+      <div class="container">
+
+        <div class="checkout-page-header">
+          <h1 class="checkout-page-title">Your Order</h1>
+          <p class="checkout-page-sub">Review your boards and fill in your pickup details.</p>
+        </div>
+
+        <!--
+          Desktop: [Form col-lg-7 left] [Order summary col-lg-5 right]
+          Mobile:  Order summary first (order-1), form second (order-2)
+        -->
+        <div class="row g-4 g-lg-5 align-items-start">
+
+          <!-- FORM (right on mobile stacking; left on desktop) -->
+          <div class="col-lg-7 order-2 order-lg-1">
+            <form id="checkoutForm" novalidate aria-label="Pickup and contact form">
+              <input type="hidden" name="access_key"    value="6d086bf4-b8e1-461e-ac8c-57ffb1ff59d4" />
+              <input type="hidden" name="subject"       value="New Charcuterie Board Order — Palm Ave Catering" />
+              <input type="hidden" name="from_name"     value="Palm Ave Catering Shop" />
+              <input type="hidden" name="redirect"      value="false" />
+              <input type="hidden" name="order_details" id="hiddenOrderDetails" />
+              <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" aria-hidden="true" />
+
+              <!-- Pickup Details -->
+              <div class="checkout-panel">
+                <h2 class="checkout-panel-title">
+                  <i class="bi bi-calendar-check me-2" aria-hidden="true"></i>Pickup Details
+                </h2>
+
+                <div class="row g-3">
+                  <div class="col-sm-6">
+                    <label for="pickupDate" class="form-label">Pickup Date <span class="required-star">*</span></label>
+                    <input type="date" id="pickupDate" name="pickup_date" class="form-control" required />
+                    <div class="invalid-feedback">Please select a pickup date.</div>
+                  </div>
+                  <div class="col-sm-6">
+                    <label for="pickupTime" class="form-label">Pickup Time <span class="required-star">*</span></label>
+                    <select id="pickupTime" name="pickup_time" class="form-select" required>
+                      <option value="" disabled selected>Select a time</option>
+                    </select>
+                    <div class="invalid-feedback">Please select a pickup time.</div>
+                  </div>
+                </div>
+
+                <div class="pickup-info-box mt-3">
+                  <i class="bi bi-geo-alt-fill pickup-info-icon" aria-hidden="true"></i>
+                  <div>
+                    <p class="pickup-info-label">Pickup Location</p>
+                    <p class="pickup-info-address">1001 Palm Ave<br />North Fort Myers, FL 33903</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Contact Info -->
+              <div class="checkout-panel">
+                <h2 class="checkout-panel-title">
+                  <i class="bi bi-person me-2" aria-hidden="true"></i>Contact Info
+                </h2>
+
+                <div class="mb-3">
+                  <label for="customerName" class="form-label">Your Name <span class="required-star">*</span></label>
+                  <input type="text" id="customerName" name="name" class="form-control" placeholder="Full name" required autocomplete="name" />
+                  <div class="invalid-feedback">Please enter your name.</div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="customerEmail" class="form-label">Email <span class="required-star">*</span></label>
+                  <input type="email" id="customerEmail" name="email" class="form-control" placeholder="you@email.com" required autocomplete="email" />
+                  <div class="invalid-feedback">Please enter a valid email address.</div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="customerPhone" class="form-label">Phone</label>
+                  <input type="tel" id="customerPhone" name="phone" class="form-control" placeholder="(000) 000-0000" autocomplete="tel" />
+                </div>
+
+                <div class="mb-0">
+                  <label for="orderNotes" class="form-label">Allergy Notes or Special Requests</label>
+                  <textarea id="orderNotes" name="notes" class="form-control" rows="3" placeholder="Dietary restrictions, allergies, or anything else we should know…"></textarea>
+                </div>
+              </div>
+
+              <!-- Place Order (shown at bottom of form on mobile) -->
+              <div class="d-lg-none checkout-mobile-submit">
+                <button type="submit" class="btn btn-place-order w-100" id="placeOrderBtnMobile">
+                  <i class="bi bi-check-circle me-2" aria-hidden="true"></i>Place Order
+                </button>
+                <div id="submitError" hidden>
+                  Something went wrong. Email us at <a href="mailto:info@palmavecatering.com">info@palmavecatering.com</a>.
+                </div>
+                <p class="checkout-form-note">We'll confirm your order by email within a few hours.</p>
+              </div>
+
+            </form>
+          </div><!-- /form col -->
+
+
+          <!-- ORDER SUMMARY (first on mobile, right on desktop) -->
+          <div class="col-lg-5 order-1 order-lg-2">
+            <div class="checkout-order-panel" id="orderSummaryPanel">
+
+              <h2 class="checkout-order-title">
+                <i class="bi bi-receipt me-2" aria-hidden="true"></i>Order Summary
+              </h2>
+
+              <!-- Empty cart state -->
+              <div id="cartEmptyState" class="checkout-cart-empty" hidden>
+                <div class="checkout-cart-empty-icon" aria-hidden="true">🛍️</div>
+                <p>Your cart is empty.</p>
+                <a href="charcuterie.html" class="btn-atc d-inline-flex" style="width:auto;padding:.65rem 1.25rem;font-size:.88rem;">
+                  <i class="bi bi-bag-plus me-2"></i>Build a Board
+                </a>
+              </div>
+
+              <!-- Cart items -->
+              <div id="cartItems" aria-live="polite"></div>
+
+              <!-- Add another board -->
+              <button class="btn-add-another mt-2" type="button" id="addAnotherBtn">
+                <i class="bi bi-plus-circle me-2" aria-hidden="true"></i>Add Another Board
+              </button>
+
+              <!-- Totals -->
+              <div class="cart-totals mt-3" id="cartTotalsBlock">
+                <div class="cart-total-row">
+                  <span>Subtotal</span>
+                  <span id="cartSubtotal">$0.00</span>
+                </div>
+                <div class="cart-total-row">
+                  <span>Tax <span class="cart-tax-rate">(6.5%)</span></span>
+                  <span id="cartTax">$0.00</span>
+                </div>
+                <div class="cart-total-row cart-total-row--grand">
+                  <span>Total</span>
+                  <strong id="cartTotal">$0.00</strong>
+                </div>
+              </div>
+
+              <div class="payment-note mt-3">
+                <i class="bi bi-cash-coin me-2" aria-hidden="true"></i>
+                Payment due at pickup — cash or card accepted.
+              </div>
+
+              <!-- Place Order (desktop — submits the form in the left col via form= attribute) -->
+              <div class="d-none d-lg-block mt-3">
+                <button type="submit" form="checkoutForm" class="btn btn-place-order w-100" id="placeOrderBtn">
+                  <i class="bi bi-check-circle me-2" aria-hidden="true"></i>Place Order
+                </button>
+                <p class="checkout-form-note">We'll confirm your order by email within a few hours.</p>
+              </div>
+
+            </div>
+          </div><!-- /summary col -->
+
+        </div><!-- /row -->
+      </div>
+    </section>
+
+
+    <!-- ORDER SUCCESS -->
+    <section class="order-success-section" id="orderSuccessSection" hidden aria-label="Order confirmed">
+      <div class="container">
+        <div class="order-success-box">
+          <div class="order-success-check" aria-hidden="true">✓</div>
+          <h2 class="order-success-title" id="successTitle">Thank you!</h2>
+          <p class="order-success-corrina" id="successCorrina">Corrina is working on curating the perfect board for you.</p>
+          <p class="order-success-body">You'll receive a confirmation email shortly. Payment is due at pickup — cash or card.</p>
+          <div class="order-success-pickup">
+            <i class="bi bi-geo-alt-fill me-2" aria-hidden="true"></i>1001 Palm Ave, North Fort Myers, FL 33903
+          </div>
+          <div class="order-success-actions">
+            <a href="charcuterie.html" class="btn btn-primary-brand">Order Another Board</a>
+            <a href="index.html" class="btn btn-dark-brand">Back to Palm Ave Catering</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="shop-footer" aria-label="Shop footer">
+    <div class="container">
+      <div class="shop-footer-inner">
+        <a href="index.html" class="shop-footer-brand">Palm Ave Catering</a>
+        <span class="shop-footer-sep" aria-hidden="true">·</span>
+        <span class="shop-footer-pickup"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>1001 Palm Ave, North Fort Myers, FL</span>
+        <span class="shop-footer-sep" aria-hidden="true">·</span>
+        <a href="mailto:info@palmavecatering.com" class="shop-footer-email">info@palmavecatering.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>
